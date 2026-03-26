@@ -1,6 +1,15 @@
 <?php
+    //kezdő érték
+    if (!isset($_COOKIE["visits"])) {
+        $visits = 1;
+    }
+    //mikor növelem
+    else{
+        $visits = $_COOKIE['visits'] + 1;
+    }
+
     setcookie("user", "Villő", time()+5);
-    setcookie("user", "Villő", time()+50);
+    setcookie("visits", $visits, time()+35);
 
 ?>
 
@@ -10,7 +19,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cookie</title>
 </head>
 <body>
     <?php
@@ -18,12 +27,12 @@
             echo "Üdvözöllek ".$_COOKIE['user'],"!";
         }
         else{
-            "Üdvözöllek vendég!";
+            echo "Üdvözöllek vendég!";
         }
 
-        if (isset($_COOKIE["user"])){
-            echo "Üdvözöllek ".$_COOKIE['user'],"!";
-        }
+         echo "<br>Látogatás ".$visits, "!";
+
+        
     ?>
 </body>
 </html>
